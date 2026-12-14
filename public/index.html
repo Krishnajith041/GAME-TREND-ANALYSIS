@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Radar — YouTube Game Trend &amp; Performance Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <!-- ======================================================================
+       Top Header & Navigation
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 12 L18.5 5.5"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Game Radar</h1>
+          <p class="brand-subtitle">Pick winning games. Judge what deserves a sequel.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="plannedUploadPill" class="planned-pill" title="View planned next upload in Trending Analysis">
+          <span class="planned-pill-label">Next upload:</span>
+          <strong id="plannedUploadName">None picked</strong>
+        </button>
+
+        <button type="button" id="themeToggle" class="btn btn-ghost btn-icon" aria-pressed="false" aria-label="Switch to dark mode">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mainNav" class="main-nav container" aria-label="Primary sections">
+      <button type="button" class="nav-tab is-active" data-section="dashboard" aria-current="page">Dashboard</button>
+      <button type="button" class="nav-tab" data-section="my-games">My Games</button>
+      <button type="button" class="nav-tab" data-section="trending">Trending Analysis</button>
+      <button type="button" class="nav-tab" data-section="uploads">Upload Tracker</button>
+      <button type="button" class="nav-tab" data-section="verdict">Verdict</button>
+      <button type="button" class="nav-tab" data-section="settings">Settings</button>
+      <button type="button" class="nav-tab" data-section="how-it-works">How It Works</button>
+    </nav>
+  </header>
+
+  <!-- ======================================================================
+       Workspace
+       ====================================================================== -->
+  <div id="appShell">
+    <!-- Data Backup & One-Time localStorage Import Bar -->
+    <div class="container utility-bar" aria-label="Data backup and workspace controls">
+      <div class="utility-row">
+        <div class="loading-pill hidden" id="loadingIndicator" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Syncing data...</span>
+        </div>
+
+        <div class="utility-actions">
+          <button type="button" id="importLocalStorageBtn" class="btn btn-primary btn-sm hidden">
+            Import my localStorage data
+          </button>
+
+          <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-sm">Export CSV</button>
+
+          <label for="importCsvInput" class="btn btn-secondary btn-sm file-btn" tabindex="0" role="button">
+            Import CSV
+            <input type="file" id="importCsvInput" accept=".csv,text/csv" class="visually-hidden" />
+          </label>
+
+          <button type="button" id="resetDataBtn" class="btn btn-danger-outline btn-sm">Reset All Data</button>
+        </div>
+      </div>
+
+      <div id="resetConfirmBanner" class="confirm-banner hidden" role="alertdialog" aria-labelledby="resetConfirmTitle" aria-describedby="resetConfirmDesc">
+        <div>
+          <strong id="resetConfirmTitle">Reset all saved data?</strong>
+          <p id="resetConfirmDesc">This permanently deletes your games, tracked videos, stats, and baseline override from your account.</p>
+        </div>
+        <div class="confirm-actions">
+          <button type="button" id="cancelResetBtn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="button" id="confirmResetBtn" class="btn btn-danger btn-sm">Yes, Reset Everything</button>
+        </div>
+      </div>
+
+      <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite">
+        <span id="statusBannerText"></span>
+        <button type="button" id="dismissStatusBtn" class="btn-close" aria-label="Dismiss notification">&times;</button>
+      </div>
+    </div>
+
+    <main id="mainContent" class="container main-content">
+
+      <!-- 1. DASHBOARD -->
+      <section id="section-dashboard" class="page-section is-active" aria-labelledby="dashHeading">
+        <div class="section-header">
+          <div>
+            <h2 id="dashHeading">Dashboard</h2>
+            <p class="section-lead">Overview of your saved games, upload performance, and top trending opportunities.</p>
+          </div>
+          <span id="dashLastUpdated" class="last-updated">Last updated: —</span>
+        </div>
+
+        <div class="summary-grid">
+          <article class="stat-card">
+            <span class="stat-label">Games in List</span>
+            <strong id="dashGamesCount" class="stat-value">0</strong>
+            <span class="stat-meta">Saved in your account</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Videos Tracked</span>
+            <strong id="dashVideosCount" class="stat-value">0</strong>
+            <span class="stat-meta">YouTube uploads monitored</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Best Opportunity Game</span>
+            <strong id="dashBestGame" class="stat-value stat-value-text">—</strong>
+            <span id="dashBestGameMeta" class="stat-meta">Add games &amp; sample data</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Avg Performance Ratio</span>
+            <strong id="dashAvgRatio" class="stat-value">—</strong>
+            <span id="dashAvgRatioMeta" class="stat-meta">Baseline vs first 7 days</span>
+          </article>
+        </div>
+
+        <div id="dashPlannedCard" class="card planned-highlight hidden">
+          <div class="planned-highlight-content">
+            <span class="badge badge-info">Planned Next Upload</span>
+            <h3 id="dashPlannedTitle">Game Name</h3>
+            <p id="dashPlannedDetails" class="muted"></p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-goto="trending">Change Pick</button>
+        </div>
+
+        <section class="card chart-card" aria-labelledby="chartHeading">
+          <div class="card-header">
+            <div>
+              <h3 id="chartHeading">Top 5 Games by Opportunity Score</h3>
+              <p class="muted">Demand (normalised Steam players + YouTube views) divided by sampled competition</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-goto="trending">Explore all trends &rarr;</button>
+          </div>
+          <div id="opportunityChart" class="chart-container"></div>
+        </section>
+      </section>
+
+      <!-- 2. MY GAMES -->
+      <section id="section-my-games" class="page-section" aria-labelledby="myGamesHeading">
+        <div class="section-header">
+          <div>
+            <h2 id="myGamesHeading">My Games</h2>
+            <p class="section-lead">Manage games, search Steam App IDs, check store details, and log Epic promo status.</p>
+          </div>
+          <span id="gamesLastUpdated" class="last-updated">Last updated: —</span>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="forms-stack">
+            <!-- Add / Edit Game Form -->
+            <form id="gameForm" class="card form-card" novalidate>
+              <h3 id="gameFormTitle">Add a Game</h3>
+              <input type="hidden" id="gameEditId" value="" />
+
+              <!-- Optional Unofficial Steam Search -->
+              <div class="steam-search-box">
+                <label for="steamSearchInput">Find Steam App ID by Name <span class="optional">(unofficial Steam search)</span></label>
+                <div class="inline-input-btn">
+                  <input type="text" id="steamSearchInput" placeholder="Search Steam store..." maxlength="80" />
+                  <button type="button" id="steamSearchBtn" class="btn btn-secondary btn-sm">Search</button>
+                </div>
+                <p class="field-hint">Steam store search is unofficial and may change; you can always type the App ID manually below.</p>
+                <div id="steamSearchResults" class="search-results hidden"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="gameName">Game Name <span class="required">*</span></label>
+                <input type="text" id="gameName" required maxlength="100" placeholder="e.g., Hades II" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="gamePlatform">Platform</label>
+                  <select id="gamePlatform">
+                    <option value="PC">PC</option>
+                    <option value="Console">Console</option>
+                    <option value="Mobile">Mobile</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="gameGenre">Genre</label>
+                  <input type="text" id="gameGenre" list="genreSuggestions" autocomplete="off" placeholder="e.g., Roguelike" maxlength="60" />
+                  <datalist id="genreSuggestions">
+                    <option value="Action RPG"></option>
+                    <option value="Battle Royale"></option>
+                    <option value="Cozy Sim"></option>
+                    <option value="Extraction Shooter"></option>
+                    <option value="Horror"></option>
+                    <option value="Indie"></option>
+                    <option value="Roguelike"></option>
+                    <option value="Strategy"></option>
+                    <option value="Survival"></option>
+                  </datalist>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="gameSteamId">Steam App ID <span class="optional">(optional)</span></label>
+                  <div class="inline-input-btn">
+                    <input type="text" id="gameSteamId" placeholder="e.g., 1145350" maxlength="120" title="Enter numeric Steam App ID or paste a Steam store URL" />
+                    <button type="button" id="fetchSteamDetailsBtn" class="btn btn-ghost btn-sm" title="Fetch release date, genres &amp; price (24h cached)">Details</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="gameEpicName">Epic Name <span class="optional">(optional)</span></label>
+                  <input type="text" id="gameEpicName" placeholder="e.g., Hades II" maxlength="80" />
+                </div>
+              </div>
+
+              <div id="steamDetailsBox" class="info-pill-box hidden"></div>
+
+              <div class="form-group">
+                <label for="gameCanPlay">Can Play Now?</label>
+                <select id="gameCanPlay">
+                  <option value="Yes">Yes — Installed / Ready</option>
+                  <option value="No">No — Not ready yet</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="gameNotes">Notes <span class="optional">(optional)</span></label>
+                <textarea id="gameNotes" rows="2" placeholder="Video angles, challenge ideas..."></textarea>
+              </div>
+
+              <p id="gameFormError" class="form-error hidden" role="alert"></p>
+
+              <div class="form-actions">
+                <button type="submit" id="gameSubmitBtn" class="btn btn-primary">Add Game</button>
+                <button type="button" id="gameCancelEditBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+              </div>
+            </form>
+
+            <!-- Manual Epic Status Form -->
+            <form id="epicStatusForm" class="card form-card" novalidate>
+              <h3>Log Epic Store Status (Manual)</h3>
+              <p class="field-hint">Epic has no official public API; set featured/free/none manually per game and date.</p>
+
+              <div class="form-group">
+                <label for="epicGameSelect">Game</label>
+                <select id="epicGameSelect"></select>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="epicStatusSelect">Status</label>
+                  <select id="epicStatusSelect">
+                    <option value="none">None</option>
+                    <option value="featured">Featured</option>
+                    <option value="free">Free</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="epicDateInput">Date</label>
+                  <input type="date" id="epicDateInput" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-secondary btn-sm">Save Epic Status</button>
+            </form>
+          </div>
+
+          <!-- Games Table -->
+          <div class="card table-card">
+            <div class="card-header">
+              <h3>Saved Games</h3>
+              <span id="gamesCountBadge" class="badge badge-neutral">0 games</span>
+            </div>
+
+            <div id="gamesEmptyState" class="empty-state">
+              <h4>No games saved yet</h4>
+              <p>Add your first game on the left or import your Phase 1 data from localStorage.</p>
+            </div>
+
+            <div id="gamesTableWrapper" class="table-responsive hidden">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Platform</th>
+                    <th>Genre</th>
+                    <th>Steam / Epic</th>
+                    <th>Can Play</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="gamesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TRENDING ANALYSIS -->
+      <section id="section-trending" class="page-section" aria-labelledby="trendingHeading">
+        <div class="section-header">
+          <div>
+            <h2 id="trendingHeading">Trending Analysis</h2>
+            <p class="section-lead">Server-calculated opportunity scores from Steam daily snapshots, Epic status, and cached YouTube competition.</p>
+          </div>
+          <span id="trendingLastUpdated" class="last-updated">Last updated: —</span>
+        </div>
+
+        <div class="notice-bar">
+          <span><strong>Steam Note:</strong> Backfill not possible — Steam only exposes current player counts, saved once daily.</span>
+          <span><strong>Attribution:</strong> Competition metrics include <em>data from YouTube</em> (cached 24h; never called on page load).</span>
+        </div>
+
+        <div class="card filter-bar">
+          <div class="filter-controls">
+            <div class="form-group">
+              <label for="filterPlatform">Platform</label>
+              <select id="filterPlatform">
+                <option value="All">All Platforms</option>
+                <option value="PC">PC</option>
+                <option value="Console">Console</option>
+                <option value="Mobile">Mobile</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filterGenre">Genre</label>
+              <select id="filterGenre">
+                <option value="All">All Genres</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sortTrending">Sort By</label>
+              <select id="sortTrending">
+                <option value="score-desc">Opportunity Score (High &rarr; Low)</option>
+                <option value="score-asc">Opportunity Score (Low &rarr; High)</option>
+                <option value="players-desc">Steam Players (High &rarr; Low)</option>
+                <option value="competition-asc">Competition (Low &rarr; High)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="resetFiltersBtn" class="btn btn-ghost btn-sm">Clear Filters</button>
+        </div>
+
+        <div id="trendingEmptyState" class="empty-state hidden">
+          <h4>No games to analyze yet</h4>
+          <p>Add games in <strong>My Games</strong> (or adjust filters) to track Steam history and YouTube competition.</p>
+        </div>
+
+        <div id="trendingList" class="trending-grid"></div>
+      </section>
+
+      <!-- 4. UPLOAD TRACKER -->
+      <section id="section-uploads" class="page-section" aria-labelledby="uploadsHeading">
+        <div class="section-header">
+          <div>
+            <h2 id="uploadsHeading">Upload Tracker</h2>
+            <p class="section-lead">Paste a YouTube video URL to auto-fetch metadata &amp; subscribers, then track Day 1, 3, 7, and 14 performance.</p>
+          </div>
+          <span id="uploadsLastUpdated" class="last-updated">Last updated: —</span>
+        </div>
+
+        <div class="notice-bar">
+          <span><strong>Data from YouTube:</strong> Video title, publish date, subscribers, views, likes &amp; comments use the YouTube Data API v3 on the server.</span>
+          <span><strong>Studio Metrics:</strong> Impressions, CTR &amp; retention are private to YouTube Studio — log them manually or import a YouTube Studio CSV.</span>
+        </div>
+
+        <div class="two-col-layout uploads-forms-grid">
+          <form id="videoForm" class="card form-card" novalidate>
+            <h3 id="videoFormTitle">Log a Published Video</h3>
+            <input type="hidden" id="videoEditId" value="" />
+
+            <div class="form-group">
+              <label for="videoGameSelect">Game <span class="required">*</span></label>
+              <select id="videoGameSelect" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="videoUrl">YouTube Video URL or ID <span class="required">*</span></label>
+              <input type="text" id="videoUrl" placeholder="https://youtube.com/watch?v=..." required />
+            </div>
+
+            <div class="form-group checkbox-row">
+              <label>
+                <input type="checkbox" id="videoAutoFetch" checked />
+                Auto-fetch title, publish date, subscribers &amp; views from YouTube
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="videoTitle">Video Title <span class="optional">(auto-filled if blank &amp; API configured)</span></label>
+              <input type="text" id="videoTitle" maxlength="180" placeholder="Auto-fetched or enter manually" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="videoUploadDate">Publish Date/Time <span class="optional">(optional override)</span></label>
+                <input type="datetime-local" id="videoUploadDate" />
+              </div>
+
+              <div class="form-group">
+                <label for="videoSubs">Subscribers at Upload <span class="optional">(optional override)</span></label>
+                <input type="number" id="videoSubs" min="1" step="1" placeholder="Auto-fetched" />
+              </div>
+            </div>
+
+            <p id="videoFormError" class="form-error hidden" role="alert"></p>
+
+            <div class="form-actions">
+              <button type="submit" id="videoSubmitBtn" class="btn btn-primary">Add Video</button>
+              <button type="button" id="videoCancelEditBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+            </div>
+          </form>
+
+          <form id="milestoneForm" class="card form-card" novalidate>
+            <h3>Log Results &amp; Studio Metrics</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="milestoneVideoSelect">Select Video <span class="required">*</span></label>
+                <select id="milestoneVideoSelect"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="milestoneDay">Milestone</label>
+                <select id="milestoneDay">
+                  <option value="1">Day 1</option>
+                  <option value="3">Day 3</option>
+                  <option value="7" selected>Day 7</option>
+                  <option value="14">Day 14</option>
+                  <option value="manual">Manual</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row three-col">
+              <div class="form-group">
+                <label for="msViews">Views <span class="required">*</span></label>
+                <input type="number" id="msViews" min="0" step="1" required />
+              </div>
+
+              <div class="form-group">
+                <label for="msLikes">Likes <span class="required">*</span></label>
+                <input type="number" id="msLikes" min="0" step="1" required />
+              </div>
+
+              <div class="form-group">
+                <label for="msComments">Comments <span class="required">*</span></label>
+                <input type="number" id="msComments" min="0" step="1" required />
+              </div>
+            </div>
+
+            <div class="form-row three-col">
+              <div class="form-group">
+                <label for="msImpressions">Impressions <span class="optional">(Studio)</span></label>
+                <input type="number" id="msImpressions" min="0" step="1" placeholder="e.g., 250000" />
+              </div>
+
+              <div class="form-group">
+                <label for="msCtr">CTR % <span class="optional">(Studio)</span></label>
+                <input type="number" id="msCtr" min="0" max="100" step="0.1" placeholder="e.g., 7.4" />
+              </div>
+
+              <div class="form-group">
+                <label for="msAvd">Avg View Duration <span class="optional">(Studio)</span></label>
+                <input type="text" id="msAvd" placeholder="e.g., 08:45" maxlength="20" />
+              </div>
+            </div>
+
+            <p id="milestoneFormError" class="form-error hidden" role="alert"></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Stats &amp; Studio Metrics</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-header">
+            <h3>Tracked Videos (Latest Numbers)</h3>
+            <span id="videosCountBadge" class="badge badge-neutral">0 videos</span>
+          </div>
+
+          <div id="videosEmptyState" class="empty-state">
+            <h4>No videos logged yet</h4>
+            <p>Paste a YouTube video link above to start tracking Day 1, 3, 7, and 14 milestones.</p>
+          </div>
+
+          <div id="videosTableWrapper" class="table-responsive hidden">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Game &amp; Video</th>
+                  <th>Published</th>
+                  <th>Subs</th>
+                  <th>Latest Mark</th>
+                  <th>Views</th>
+                  <th>Likes</th>
+                  <th>Comments</th>
+                  <th>Studio (Imp / CTR / AVD)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="videosTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. VERDICT -->
+      <section id="section-verdict" class="page-section" aria-labelledby="verdictHeading">
+        <div class="section-header">
+          <div>
+            <h2 id="verdictHeading">Verdict</h2>
+            <p class="section-lead">Server-evaluated performance ratio comparing each game's first 7 days against your baseline.</p>
+          </div>
+          <span id="verdictLastUpdated" class="last-updated">Last updated: —</span>
+        </div>
+
+        <div class="card baseline-card">
+          <div class="baseline-info">
+            <h3>Channel Baseline (Median Views / Day)</h3>
+            <p id="baselineSummaryText" class="muted">Loading baseline...</p>
+          </div>
+
+          <form id="verdictBaselineForm" class="baseline-controls" novalidate>
+            <div class="form-group">
+              <label for="verdictBaselineInput">Manual Baseline Override (views/day)</label>
+              <input type="number" id="verdictBaselineInput" min="1" step="1" placeholder="Leave blank to use auto-median" />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Override</button>
+            <button type="button" id="clearBaselineOverrideBtn" class="btn btn-secondary">Use Auto Median</button>
+          </form>
+        </div>
+
+        <div id="verdictEmptyState" class="empty-state hidden">
+          <h4>No verdict cards to show yet</h4>
+          <p>Log at least one video and its view stats in <strong>Upload Tracker</strong> to see game verdicts.</p>
+        </div>
+
+        <div id="verdictGrid" class="verdict-grid"></div>
+      </section>
+
+      <!-- 6. SETTINGS -->
+      <section id="section-settings" class="page-section" aria-labelledby="settingsHeading">
+        <div class="section-header">
+          <div>
+            <h2 id="settingsHeading">Settings &amp; API Status</h2>
+            <p class="section-lead">Configure your channel, baseline override, YouTube quota meter, and daily background jobs.</p>
+          </div>
+          <span id="settingsLastUpdated" class="last-updated">Last updated: —</span>
+        </div>
+
+        <div class="two-col-layout uploads-forms-grid">
+          <form id="settingsForm" class="card form-card" novalidate>
+            <h3>Channel &amp; Baseline Settings</h3>
+
+            <div class="form-group">
+              <label for="settingsChannelUrl">YouTube Channel URL</label>
+              <input type="url" id="settingsChannelUrl" placeholder="https://www.youtube.com/@yourchannel" />
+            </div>
+
+            <div class="form-group">
+              <label for="settingsBaselineInput">Baseline Views / Day Override <span class="optional">(leave empty for auto-median)</span></label>
+              <input type="number" id="settingsBaselineInput" min="1" step="1" placeholder="Auto-calculated median" />
+              <p id="settingsBaselineMeta" class="field-hint"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="settingsYoutubeApiKey">YouTube Data API v3 Key <span class="optional">(optional, saved to server .env)</span></label>
+              <input type="password" id="settingsYoutubeApiKey" autocomplete="off" placeholder="Paste API key to set/update, or leave blank to keep current" />
+              <p id="settingsYoutubeKeyMeta" class="field-hint"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+
+          <div class="card">
+            <h3>YouTube Quota Used Today</h3>
+            <p class="muted">Calls automatically pause at 90% of your daily quota limit to prevent overages.</p>
+
+            <div class="quota-meter-wrap">
+              <div class="quota-labels">
+                <strong id="quotaText">0 / 10,000 units (0%)</strong>
+                <span id="quotaStatusBadge" class="badge badge-rising">OK</span>
+              </div>
+              <div class="quota-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quotaProgressBar">
+                <div class="quota-bar-fill" id="quotaBarFill" style="width: 0%;"></div>
+              </div>
+              <p id="quotaMetaText" class="field-hint"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Daily Scheduled Jobs Status</h3>
+              <p class="muted">Runs automatically via node-cron (Steam snapshots, YouTube Day 1/3/7/14 checks, competition rotation, stale cleanup).</p>
+            </div>
+            <button type="button" id="runSteamJobBtn" class="btn btn-secondary btn-sm">Run Steam Snapshot Job Now</button>
+          </div>
+
+          <div id="jobsList" class="jobs-list"></div>
+        </div>
+      </section>
+
+      <!-- 7. HOW IT WORKS -->
+      <section id="section-how-it-works" class="page-section" aria-labelledby="howHeading">
+        <div class="section-header">
+          <div>
+            <h2 id="howHeading">How It Works</h2>
+            <p class="section-lead">Opportunity Score, Steam/YouTube data rules, and Verdict formulas.</p>
+          </div>
+        </div>
+
+        <div class="two-col-layout">
+          <article class="card info-card">
+            <h3>1. Opportunity Score &amp; Trend Badges</h3>
+            <div class="formula-box">
+              <code>Opportunity Score = Demand / Competition</code>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Demand:</strong> Normalised (0–1000) sum of latest <em>Steam players + sampled YouTube views</em>.</li>
+              <li><strong>Competition:</strong> Sampled competing YouTube videos (cached 24h, rotated daily).</li>
+              <li><strong>Trend Badge:</strong> Computed from the last 7–14 days of <code>steam_daily</code>. Fewer than 7 days shows <em>&ldquo;Not enough history yet&rdquo;</em>.</li>
+              <li><strong>Steam History:</strong> Backfill is not possible because Steam only exposes live current player counts.</li>
+            </ul>
+          </article>
+
+          <article class="card info-card">
+            <h3>2. Verdict Rules</h3>
+            <div class="formula-box">
+              <code>Performance Ratio = (Views per day in first 7 days) / (Baseline views per day)</code>
+            </div>
+            <ul class="clean-list">
+              <li><strong class="text-strong">✓ Ratio &gt; 1.5 — Strong:</strong> make more videos on this game.</li>
+              <li><strong class="text-average">● Ratio 0.8 to 1.5 — Average:</strong> try a different title, format or upload time.</li>
+              <li><strong class="text-weak">✕ Ratio &lt; 0.8 — Weak:</strong> skip unless the trend is still rising.</li>
+              <li><strong>Engagement Rate:</strong> <code>(Likes + Comments) / Views</code></li>
+              <li><strong>Views per Subscriber:</strong> <code>Views / Subscribers at upload</code></li>
+              <li><strong>Sample Size Rule:</strong> Fewer than 2 videos displays <em>&ldquo;Small sample, judge after 2 to 3 videos.&rdquo;</em></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Game Radar v2 &bull; SQLite + Express + Steam &amp; YouTube Data API v3</span>
+      <span>Data from YouTube &amp; Steam Web API</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
