@@ -1,0 +1,125 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isOptionalString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function validUserDoc(uid, data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName'])
+        && data.uid == uid
+        && isNonEmptyString(data.email, 254)
+        && isOptionalString(data.displayName, 80)
+        && (!('channelUrl' in data) || isOptionalString(data.channelUrl, 300))
+        && (!('baselineOverride' in data) || data.baselineOverride == null || (data.baselineOverride is int && data.baselineOverride > 0));
+    }
+
+    function validSavedGameDoc(data) {
+      return data.keys().hasAll(['appId', 'gameName', 'platform', 'genre', 'canPlayNow', 'isPlanned'])
+        && isOptionalString(data.appId, 20)
+        && (data.appId == '' || data.appId.matches('^[0-9]{1,12}$'))
+        && isNonEmptyString(data.gameName, 100)
+        && data.platform in ['PC', 'Console', 'Mobile']
+        && isNonEmptyString(data.genre, 60)
+        && data.canPlayNow in ['Yes', 'No']
+        && data.isPlanned is bool
+        && (!('epicName' in data) || isOptionalString(data.epicName, 80))
+        && (!('notes' in data) || isOptionalString(data.notes, 1000))
+        && (!('steamDaily' in data) || data.steamDaily is list)
+        && (!('epicStatus' in data) || data.epicStatus is map)
+        && (!('ytComp' in data) || data.ytComp == null || data.ytComp is map);
+    }
+
+    function validVideoDoc(data) {
+      return data.keys().hasAll(['ytVideoId', 'gameId', 'title', 'url', 'uploadDate', 'subscribersAtUpload', 'snapshots'])
+        && isNonEmptyString(data.ytVideoId, 30)
+        && isNonEmptyString(data.gameId, 128)
+        && isNonEmptyString(data.title, 180)
+        && isNonEmptyString(data.url, 500)
+        && isNonEmptyString(data.uploadDate, 64)
+        && data.subscribersAtUpload is int
+        && data.subscribersAtUpload > 0
+        && data.snapshots is map
+        && (!('gameName' in data) || isOptionalString(data.gameName, 100));
+    }
+
+    function validPreferencesDoc(settingId, data) {
+      return settingId == 'preferences'
+        && data.keys().hasAll(['theme', 'dashboardPreferences'])
+        && data.theme in ['light', 'dark']
+        && data.dashboardPreferences is map;
+    }
+
+    function validSnapshotDoc(data) {
+      return data.keys().hasAll(['title', 'gameData', 'analysisData'])
+        && isNonEmptyString(data.title, 120)
+        && data.gameData is list
+        && data.gameData.size() <= 250
+        && data.analysisData is map;
+    }
+
+    // Shared game metadata: publicly readable, strictly read-only for clients
+    match /games/{appId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Private per-user root profile
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && validUserDoc(uid, request.resource.data);
+      allow update: if isOwner(uid)
+        && validUserDoc(uid, request.resource.data)
+        && request.resource.data.uid == resource.data.uid
+        && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
+      allow delete: if isOwner(uid);
+
+      // Saved games subcollection
+      match /savedGames/{gameId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validSavedGameDoc(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      // Tracked YouTube videos subcollection
+      match /videos/{videoId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validVideoDoc(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      // User preferences subcollection
+      match /settings/{settingId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validPreferencesDoc(settingId, request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      // Saved trend/analysis snapshots subcollection
+      match /snapshots/{snapshotId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validSnapshotDoc(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    // Explicit deny fallback for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -20,15 +20,19 @@
       ? "http://localhost:3000"
       : "";
   let useStaticMode = IS_GITHUB_PAGES && Boolean(window.GameRadarStaticApi);
+  let useFirebaseMode = false;
 
   const state = {
     user: null,
+    firebaseUser: null,
     activeSection: "dashboard",
     theme: "light",
     dashboard: null,
     games: [],
     trending: [],
     videos: [],
+    snapshots: [],
+    preferences: null,
     verdictsData: null,
     settingsData: null,
     activeFetches: 0
@@ -60,6 +64,12 @@
   async function apiFetch(path, options = {}) {
     setLoading(true);
     try {
+      if (useFirebaseMode && window.GameRadarFirebase) {
+        return await window.GameRadarFirebase.handleRequest(path, options, {
+          backendBaseUrl: API_BASE
+        });
+      }
+
       if (useStaticMode && window.GameRadarStaticApi) {
         return await window.GameRadarStaticApi.handleRequest(path, options);
       }
@@ -230,7 +240,17 @@
     const games = safeReadLocal("gameRadar_games", []);
     const videos = safeReadLocal("gameRadar_videos", []);
     const baseline = safeReadLocal("gameRadar_baseline", 0);
-    return (Array.isArray(games) && games.length > 0) || (Array.isArray(videos) && videos.length > 0) || Number(baseline) > 0;
+    const v2Store = safeReadLocal("gameRadar_static_v2_store", null);
+    const hasV2 =
+      v2Store &&
+      ((Array.isArray(v2Store.games) && v2Store.games.length > 0) ||
+        (Array.isArray(v2Store.videos) && v2Store.videos.length > 0));
+    return (
+      (Array.isArray(games) && games.length > 0) ||
+      (Array.isArray(videos) && videos.length > 0) ||
+      Number(baseline) > 0 ||
+      Boolean(hasV2)
+    );
   }
 
   function checkPhase1LocalStoragePrompt() {
@@ -240,7 +260,16 @@
   }
 
   function switchSection(sectionId) {
-    const valid = ["dashboard", "my-games", "trending", "uploads", "verdict", "settings", "how-it-works"];
+    const valid = [
+      "dashboard",
+      "my-games",
+      "trending",
+      "uploads",
+      "verdict",
+      "settings",
+      "profile",
+      "how-it-works"
+    ];
     const target = valid.includes(sectionId) ? sectionId : "dashboard";
     state.activeSection = target;
 
@@ -254,6 +283,126 @@
     document.querySelectorAll(".page-section").forEach((sec) => {
       sec.classList.toggle("is-active", sec.id === `section-${target}`);
     });
+  }
+
+  function switchAuthTab(mode) {
+    const validModes = ["login", "register", "reset"];
+    const target = validModes.includes(mode) ? mode : "login";
+
+    document.querySelectorAll(".auth-tab").forEach((tab) => {
+      const active = tab.dataset.authMode === target;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+    document.getElementById("loginForm").classList.toggle("hidden", target !== "login");
+    document.getElementById("registerForm").classList.toggle("hidden", target !== "register");
+    document.getElementById("resetPasswordForm").classList.toggle("hidden", target !== "reset");
+
+    ["loginError", "registerError", "resetError", "resetSuccess"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    });
+  }
+
+  function updateAuthShellVisibility(isAuthenticated) {
+    const authGate = document.getElementById("authGate");
+    const appShell = document.getElementById("appShell");
+    const mainNav = document.getElementById("mainNav");
+    const headerControls = document.getElementById("authHeaderControls");
+    const plannedPill = document.getElementById("plannedUploadPill");
+
+    if (useFirebaseMode && !isAuthenticated) {
+      authGate.classList.remove("hidden");
+      appShell.classList.add("hidden");
+      mainNav.classList.add("hidden");
+      headerControls.classList.add("hidden");
+      plannedPill.classList.add("hidden");
+    } else {
+      authGate.classList.add("hidden");
+      appShell.classList.remove("hidden");
+      mainNav.classList.remove("hidden");
+      plannedPill.classList.toggle("hidden", false);
+      headerControls.classList.toggle("hidden", !useFirebaseMode);
+    }
+  }
+
+  function renderProfileAndAuthHeader() {
+    const fbUser = state.firebaseUser;
+    const profile = state.user;
+    if (!useFirebaseMode || !fbUser) return;
+
+    const displayName = fbUser.displayName || profile?.displayName || fbUser.email?.split("@")[0] || "Creator";
+    document.getElementById("headerUserLabel").textContent = displayName;
+    document.getElementById("headerUserBadge").textContent = displayName.charAt(0).toUpperCase();
+
+    const verifyBanner = document.getElementById("verifyEmailBanner");
+    verifyBanner.classList.toggle("hidden", Boolean(fbUser.emailVerified));
+
+    document.getElementById("profileEmailValue").textContent = fbUser.email || "—";
+    document.getElementById("profileUidValue").textContent = fbUser.uid || "—";
+    document.getElementById("profileDisplayNameInput").value = fbUser.displayName || profile?.displayName || "";
+    document.getElementById("profileVerifyBadgeWrap").innerHTML = fbUser.emailVerified
+      ? `<span class="badge badge-rising">✓ Verified</span>`
+      : `<span class="badge badge-peaking">⏳ Unverified</span>`;
+
+    const prefs = state.preferences || {};
+    document.getElementById("prefDefaultSection").value =
+      prefs.dashboardPreferences?.defaultSection || "dashboard";
+    document.getElementById("prefPlatformFilter").value =
+      prefs.dashboardPreferences?.defaultPlatformFilter || "All";
+    document.getElementById("prefDefaultSort").value =
+      prefs.dashboardPreferences?.defaultSort || "score-desc";
+  }
+
+  function renderSnapshotsSection() {
+    const card = document.getElementById("snapshotsCard");
+    if (!card) return;
+    card.classList.toggle("hidden", !useFirebaseMode);
+    if (!useFirebaseMode) return;
+
+    const listEl = document.getElementById("snapshotsList");
+    const emptyEl = document.getElementById("snapshotsEmptyState");
+    const items = state.snapshots || [];
+
+    if (!items.length) {
+      emptyEl.classList.remove("hidden");
+      listEl.innerHTML = "";
+      return;
+    }
+
+    emptyEl.classList.add("hidden");
+    listEl.innerHTML = items
+      .map((snap) => {
+        const a = snap.analysisData || {};
+        const gamesPreview = (snap.gameData || [])
+          .slice(0, 5)
+          .map(
+            (g, i) =>
+              `<li>#${i + 1} <strong>${escapeHtml(g.name)}</strong> — Score ${Number(g.opportunityScore || 0).toFixed(1)} (${escapeHtml(g.momentum || "—")})</li>`
+          )
+          .join("");
+
+        return `
+          <article class="snapshot-card">
+            <div class="snapshot-card-head">
+              <div>
+                <strong>${escapeHtml(snap.title)}</strong>
+                <div class="field-hint">${escapeHtml(formatTimestamp(snap.createdAt))}</div>
+              </div>
+              <button type="button" class="btn btn-danger-outline btn-sm" data-action="delete-snapshot" data-id="${escapeHtml(snap.id)}">Delete</button>
+            </div>
+            <div class="snapshot-metrics">
+              <span>Games: <strong>${formatNumber(a.gamesCount || (snap.gameData || []).length)}</strong></span>
+              <span>Top Game: <strong>${escapeHtml(a.bestGameName || "—")}</strong></span>
+              <span>Top Score: <strong>${Number(a.topOpportunityScore || 0).toFixed(1)}</strong></span>
+              <span>Baseline: <strong>${formatNumber(a.effectiveBaseline || 0)}/day</strong></span>
+            </div>
+            ${gamesPreview ? `<ul class="clean-list" style="font-size:0.84rem; margin-top:0.25rem;">${gamesPreview}</ul>` : ""}
+          </article>
+        `;
+      })
+      .join("");
   }
 
   /* ------------------------------------------------------------------------
@@ -277,6 +426,18 @@
       state.videos = videosRes.videos || [];
       state.verdictsData = verdictRes;
       state.settingsData = settingsRes;
+
+      if (useFirebaseMode && window.GameRadarFirebase && state.firebaseUser) {
+        const [prefs, snapsPage] = await Promise.all([
+          window.GameRadarFirebase.getPreferences(),
+          window.GameRadarFirebase.listSnapshots({ pageSize: 25 })
+        ]);
+        state.preferences = prefs;
+        state.snapshots = snapsPage.items || [];
+        if (prefs?.theme && prefs.theme !== state.theme) {
+          applyTheme(prefs.theme, true);
+        }
+      }
 
       document.getElementById("dashLastUpdated").textContent = `Last updated: ${formatTimestamp(dashRes.lastUpdated)}`;
       document.getElementById("gamesLastUpdated").textContent = `Last updated: ${formatTimestamp(gamesRes.lastUpdated)}`;
@@ -830,9 +991,11 @@
     renderDashboard();
     renderMyGames();
     renderTrendingAnalysis();
+    renderSnapshotsSection();
     renderVideosTable();
     renderVerdictSection();
     renderSettingsSection();
+    renderProfileAndAuthHeader();
   }
 
   /* ------------------------------------------------------------------------
@@ -851,8 +1014,258 @@
 
   function bindEvents() {
     // Theme toggle
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      applyTheme(state.theme === "dark" ? "light" : "dark", true);
+    document.getElementById("themeToggle").addEventListener("click", async () => {
+      const nextTheme = state.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme, true);
+      if (useFirebaseMode && window.GameRadarFirebase && state.firebaseUser) {
+        try {
+          const prefs = await window.GameRadarFirebase.savePreferences({
+            ...(state.preferences || {}),
+            theme: nextTheme
+          });
+          state.preferences = prefs;
+        } catch (err) {
+          console.warn("Could not sync theme preference:", err?.message || err);
+        }
+      }
+    });
+
+    // Firebase Auth Tabs & Forms
+    document.querySelectorAll(".auth-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchAuthTab(tab.dataset.authMode));
+    });
+    document.querySelectorAll("[data-switch-auth]").forEach((btn) => {
+      btn.addEventListener("click", () => switchAuthTab(btn.dataset.switchAuth));
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("loginError");
+      const btn = document.getElementById("loginSubmitBtn");
+      errEl.classList.add("hidden");
+      if (!window.GameRadarFirebase) return;
+
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        await window.GameRadarFirebase.login({
+          email: document.getElementById("loginEmail").value,
+          password: document.getElementById("loginPassword").value
+        });
+        document.getElementById("loginForm").reset();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      }
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("registerError");
+      const btn = document.getElementById("registerSubmitBtn");
+      errEl.classList.add("hidden");
+      if (!window.GameRadarFirebase) return;
+
+      const password = document.getElementById("registerPassword").value;
+      const confirm = document.getElementById("registerPasswordConfirm").value;
+      if (password !== confirm) {
+        errEl.textContent = "Passwords do not match.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+      try {
+        const res = await window.GameRadarFirebase.register({
+          displayName: document.getElementById("registerDisplayName").value,
+          email: document.getElementById("registerEmail").value,
+          password
+        });
+        document.getElementById("registerForm").reset();
+        if (res.verificationSent) {
+          showStatus("Account created! Verification email sent — check your inbox.");
+        }
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+      }
+    });
+
+    document.getElementById("resetPasswordForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("resetError");
+      const okEl = document.getElementById("resetSuccess");
+      const btn = document.getElementById("resetSubmitBtn");
+      errEl.classList.add("hidden");
+      okEl.classList.add("hidden");
+      if (!window.GameRadarFirebase) return;
+
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      try {
+        const res = await window.GameRadarFirebase.resetPassword(
+          document.getElementById("resetEmail").value
+        );
+        okEl.textContent = `Password reset link sent to ${res.email}. Check your inbox.`;
+        okEl.classList.remove("hidden");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Reset Link";
+      }
+    });
+
+    async function handleSignOut() {
+      if (!window.GameRadarFirebase) return;
+      try {
+        await window.GameRadarFirebase.logout();
+        switchAuthTab("login");
+      } catch (err) {
+        showStatus(err.message, true);
+      }
+    }
+
+    document.getElementById("headerLogoutBtn").addEventListener("click", handleSignOut);
+    document.getElementById("profileLogoutBtn").addEventListener("click", handleSignOut);
+    document.getElementById("headerProfileBtn").addEventListener("click", () => switchSection("profile"));
+
+    document.getElementById("resendVerifyBtn").addEventListener("click", async () => {
+      if (!window.GameRadarFirebase) return;
+      try {
+        await window.GameRadarFirebase.resendVerificationEmail();
+        showStatus("Verification email sent! Please check your inbox and spam folder.");
+      } catch (err) {
+        showStatus(err.message, true);
+      }
+    });
+
+    document.getElementById("refreshVerifyBtn").addEventListener("click", async () => {
+      if (!window.GameRadarFirebase) return;
+      try {
+        const updatedUser = await window.GameRadarFirebase.refreshUser();
+        state.firebaseUser = updatedUser;
+        renderProfileAndAuthHeader();
+        showStatus(
+          updatedUser?.emailVerified
+            ? "Email verified! Thank you."
+            : "Email is still unverified. Click the link in your inbox first.",
+          !updatedUser?.emailVerified
+        );
+      } catch (err) {
+        showStatus(err.message, true);
+      }
+    });
+
+    document.getElementById("profileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("profileFormError");
+      const btn = document.getElementById("profileSaveBtn");
+      errEl.classList.add("hidden");
+      if (!window.GameRadarFirebase) return;
+
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const updatedUser = await window.GameRadarFirebase.updateProfile({
+          displayName: document.getElementById("profileDisplayNameInput").value
+        });
+        state.firebaseUser = updatedUser;
+        if (state.user) state.user.displayName = updatedUser.displayName;
+        renderProfileAndAuthHeader();
+        showStatus("Updated profile display name.");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Profile";
+      }
+    });
+
+    document.getElementById("profileResetPasswordBtn").addEventListener("click", async () => {
+      if (!window.GameRadarFirebase || !state.firebaseUser?.email) return;
+      try {
+        await window.GameRadarFirebase.resetPassword(state.firebaseUser.email);
+        showStatus(`Password reset email sent to ${state.firebaseUser.email}.`);
+      } catch (err) {
+        showStatus(err.message, true);
+      }
+    });
+
+    document.getElementById("preferencesForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!window.GameRadarFirebase) return;
+      const btn = document.getElementById("prefSaveBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const prefs = await window.GameRadarFirebase.savePreferences({
+          theme: state.theme,
+          dashboardPreferences: {
+            defaultSection: document.getElementById("prefDefaultSection").value,
+            defaultPlatformFilter: document.getElementById("prefPlatformFilter").value,
+            defaultSort: document.getElementById("prefDefaultSort").value
+          }
+        });
+        state.preferences = prefs;
+        showStatus("Saved dashboard preferences to Cloud Firestore.");
+      } catch (err) {
+        showStatus(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Preferences";
+      }
+    });
+
+    // Analysis Snapshots (Firestore users/{uid}/snapshots)
+    document.getElementById("snapshotForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!useFirebaseMode || !window.GameRadarFirebase) return;
+      const titleInput = document.getElementById("snapshotTitleInput");
+      const title = titleInput.value.trim();
+      if (!title) {
+        showStatus("Enter a title for this analysis snapshot.", true);
+        titleInput.focus();
+        return;
+      }
+      const btn = document.getElementById("saveSnapshotBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const created = await window.GameRadarFirebase.createSnapshot(title);
+        state.snapshots = [created, ...(state.snapshots || [])];
+        titleInput.value = "";
+        renderSnapshotsSection();
+        showStatus(`Saved snapshot "${created.title}" to Cloud Firestore.`);
+      } catch (err) {
+        showStatus(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Current Snapshot";
+      }
+    });
+
+    document.getElementById("snapshotsList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action='delete-snapshot']");
+      if (!btn || !window.GameRadarFirebase) return;
+      const id = btn.dataset.id;
+      try {
+        await window.GameRadarFirebase.deleteSnapshot(id);
+        state.snapshots = (state.snapshots || []).filter((s) => s.id !== id);
+        renderSnapshotsSection();
+        showStatus("Deleted analysis snapshot.");
+      } catch (err) {
+        showStatus(err.message, true);
+      }
     });
 
     // Navigation
@@ -865,15 +1278,37 @@
     document.getElementById("plannedUploadPill").addEventListener("click", () => switchSection("trending"));
     document.getElementById("dismissStatusBtn").addEventListener("click", hideStatus);
 
-    // One-time Phase 1 localStorage import
+    // One-time localStorage import (supports Phase 1 & Phase 2 static localStorage)
     document.getElementById("importLocalStorageBtn").addEventListener("click", async () => {
       try {
-        const payload = {
-          games: safeReadLocal("gameRadar_games", []),
-          videos: safeReadLocal("gameRadar_videos", []),
-          baselineViewsPerDay: safeReadLocal("gameRadar_baseline", 0),
-          plannedGameName: safeReadLocal("gameRadar_plannedGame", "")
-        };
+        const p1Games = safeReadLocal("gameRadar_games", []);
+        const p1Videos = safeReadLocal("gameRadar_videos", []);
+        const v2Store = safeReadLocal("gameRadar_static_v2_store", null);
+
+        let payload;
+        if (Array.isArray(p1Games) && p1Games.length > 0) {
+          payload = {
+            games: p1Games,
+            videos: p1Videos,
+            baselineViewsPerDay: safeReadLocal("gameRadar_baseline", 0),
+            plannedGameName: safeReadLocal("gameRadar_plannedGame", "")
+          };
+        } else if (v2Store && Array.isArray(v2Store.games)) {
+          const gameNameById = new Map(v2Store.games.map((g) => [String(g.id), g.name]));
+          const planned = v2Store.games.find((g) => g.isPlanned);
+          payload = {
+            games: v2Store.games,
+            videos: (v2Store.videos || []).map((v) => ({
+              ...v,
+              gameName: v.gameName || gameNameById.get(String(v.gameId)) || ""
+            })),
+            baselineViewsPerDay: v2Store.user?.baselineOverride || 0,
+            plannedGameName: planned ? planned.name : ""
+          };
+        } else {
+          payload = { games: [], videos: [], baselineViewsPerDay: 0, plannedGameName: "" };
+        }
+
         const res = await apiFetch("/api/import/localstorage", {
           method: "POST",
           body: JSON.stringify(payload)
@@ -881,7 +1316,7 @@
         safeWriteLocal(MIGRATED_FLAG_KEY, true);
         checkPhase1LocalStoragePrompt();
         await loadAllWorkspaceData();
-        showStatus(`Imported ${res.gamesImported} games and ${res.videosImported} videos from Phase 1 localStorage!`);
+        showStatus(`Imported ${res.gamesImported} games and ${res.videosImported} videos from localStorage!`);
       } catch (err) {
         showStatus(err.message, true);
       }
@@ -889,6 +1324,10 @@
 
     // CSV Export & Import
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (useFirebaseMode && window.GameRadarFirebase) {
+        window.GameRadarFirebase.exportCsv();
+        return;
+      }
       if (useStaticMode && window.GameRadarStaticApi) {
         window.GameRadarStaticApi.exportCsv();
         return;
@@ -1351,6 +1790,57 @@
   async function init() {
     initTheme();
     bindEvents();
+
+    if (window.GameRadarFirebase) {
+      const fbServices = await window.GameRadarFirebase.init();
+      useFirebaseMode = true;
+
+      if (!fbServices.isConfigured) {
+        const cfgAlert = document.getElementById("authConfigAlert");
+        cfgAlert.textContent = fbServices.configError || "Firebase configuration is missing.";
+        cfgAlert.classList.remove("hidden");
+        updateAuthShellVisibility(false);
+        return;
+      }
+
+      let initialAuthHandled = false;
+      window.GameRadarFirebase.onAuthChange(async (fbUser) => {
+        state.firebaseUser = fbUser;
+        if (!fbUser) {
+          state.user = null;
+          state.games = [];
+          state.trending = [];
+          state.videos = [];
+          state.snapshots = [];
+          updateAuthShellVisibility(false);
+          return;
+        }
+
+        try {
+          const me = await apiFetch("/api/auth/me");
+          state.user = me.user;
+          updateAuthShellVisibility(true);
+          checkPhase1LocalStoragePrompt();
+          await loadAllWorkspaceData();
+
+          if (!initialAuthHandled) {
+            initialAuthHandled = true;
+            const defaultSec = state.preferences?.dashboardPreferences?.defaultSection;
+            const defaultPlat = state.preferences?.dashboardPreferences?.defaultPlatformFilter;
+            const defaultSort = state.preferences?.dashboardPreferences?.defaultSort;
+            if (defaultPlat) document.getElementById("filterPlatform").value = defaultPlat;
+            if (defaultSort) document.getElementById("sortTrending").value = defaultSort;
+            if (defaultPlat || defaultSort) renderTrendingAnalysis();
+            if (defaultSec) switchSection(defaultSec);
+          }
+        } catch (err) {
+          showStatus(err.message, true);
+        }
+      });
+      return;
+    }
+
+    updateAuthShellVisibility(true);
     try {
       const me = await apiFetch("/api/auth/me");
       state.user = me.user;

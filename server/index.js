@@ -34,17 +34,24 @@ runMigrations();
 app.set("trust proxy", 1);
 app.use(express.json({ limit: "2mb" }));
 
-// Allow local dev / file:// origins to call /api/* when opened outside :3000
+// Allow local dev, file://, and configured CORS_ORIGIN (e.g. GitHub Pages) to call /api/*
+const ALLOWED_CORS_ORIGINS = String(process.env.CORS_ORIGIN || "")
+  .split(",")
+  .map((s) => s.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
 app.use("/api/", (req, res, next) => {
   const origin = req.headers.origin;
-  if (
+  const isLocalOrigin =
     origin &&
-    (origin === "null" || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin))
-  ) {
+    (origin === "null" || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin));
+  const isConfiguredOrigin = origin && ALLOWED_CORS_ORIGINS.includes(origin.replace(/\/+$/, ""));
+
+  if (isLocalOrigin || isConfiguredOrigin) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Access-Control-Allow-Credentials", "true");
     res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
     if (req.method === "OPTIONS") {
       return res.sendStatus(204);
     }
