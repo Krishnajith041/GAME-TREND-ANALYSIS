@@ -6,7 +6,7 @@ const express = require("express");
 const session = require("express-session");
 const rateLimit = require("express-rate-limit");
 
-const { getDb, closeDb, getDbPath } = require("./db/database");
+const { getDb, closeDb } = require("./db/database");
 const { runMigrations } = require("./db/migrate");
 const { SqliteSessionStore } = require("./middleware/sqliteSessionStore");
 const { errorHandler } = require("./middleware/errorHandler");
@@ -22,11 +22,10 @@ const importExportRoutes = require("./routes/importExportRoutes");
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
-const HOST = process.env.HOST || "0.0.0.0";
 const SESSION_SECRET = process.env.SESSION_SECRET || "dev-only-change-me-in-env";
 
 if (!process.env.SESSION_SECRET && process.env.NODE_ENV === "production") {
-  console.error("FATAL: SESSION_SECRET environment variable must be set in production.");
+  console.error("FATAL: SESSION_SECRET must be set in .env for production.");
   process.exit(1);
 }
 
@@ -35,21 +34,14 @@ runMigrations();
 app.set("trust proxy", 1);
 app.use(express.json({ limit: "2mb" }));
 
-// Allow local dev origins and any explicitly configured CORS_ORIGIN entries
-const allowedCorsOrigins = String(process.env.CORS_ORIGIN || "")
-  .split(",")
-  .map((s) => s.trim())
-  .filter(Boolean);
-
+// Allow local dev / file:// origins to call /api/* when opened outside :3000
 app.use("/api/", (req, res, next) => {
   const origin = req.headers.origin;
-  const isLocalOrigin =
-    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin || "") ||
-    (process.env.NODE_ENV !== "production" && origin === "null");
-
-  if (origin && (isLocalOrigin || allowedCorsOrigins.includes(origin))) {
+  if (
+    origin &&
+    (origin === "null" || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin))
+  ) {
     res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Credentials", "true");
     res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
@@ -126,20 +118,8 @@ app.get("*", (req, res, next) => {
 app.use(errorHandler);
 
 if (require.main === module) {
-  const dbPath = getDbPath();
-  if (
-    process.env.RAILWAY_ENVIRONMENT &&
-    !dbPath.startsWith("/data") &&
-    !(process.env.RAILWAY_VOLUME_MOUNT_PATH && dbPath.startsWith(process.env.RAILWAY_VOLUME_MOUNT_PATH))
-  ) {
-    console.warn(
-      `[Startup Warning] SQLite path (${dbPath}) is outside a persistent volume (/data). Attach a Railway Volume at /data and set DATABASE_PATH=/data/game-radar.sqlite to avoid losing data on redeploy.`
-    );
-  }
-
-  const server = app.listen(PORT, HOST, () => {
-    console.log(`Game Radar server listening on http://${HOST}:${PORT}`);
-    console.log(`SQLite database path: ${dbPath}`);
+  const server = app.listen(PORT, () => {
+    console.log(`Game Radar server running on http://localhost:${PORT}`);
     startScheduler();
   });
 
