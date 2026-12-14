@@ -11,6 +11,7 @@
      ------------------------------------------------------------------------ */
   const THEME_STORAGE_KEY = "gameRadar_theme";
   const MIGRATED_FLAG_KEY = "gameRadar_migrated_v2";
+  const IS_GITHUB_PAGES = window.location.hostname.endsWith(".github.io");
   const API_BASE =
     window.location.protocol === "file:" ||
     ((window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") &&
@@ -18,6 +19,7 @@
       window.location.port !== "3000")
       ? "http://localhost:3000"
       : "";
+  let useStaticMode = IS_GITHUB_PAGES && Boolean(window.GameRadarStaticApi);
 
   const state = {
     user: null,
@@ -58,6 +60,10 @@
   async function apiFetch(path, options = {}) {
     setLoading(true);
     try {
+      if (useStaticMode && window.GameRadarStaticApi) {
+        return await window.GameRadarStaticApi.handleRequest(path, options);
+      }
+
       const headers = { ...(options.headers || {}) };
       if (options.body && !(options.body instanceof FormData) && !headers["Content-Type"]) {
         headers["Content-Type"] = "application/json";
@@ -883,6 +889,10 @@
 
     // CSV Export & Import
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (useStaticMode && window.GameRadarStaticApi) {
+        window.GameRadarStaticApi.exportCsv();
+        return;
+      }
       window.location.href = `${API_BASE}/api/export/csv`;
     });
 
@@ -1344,11 +1354,20 @@
     try {
       const me = await apiFetch("/api/auth/me");
       state.user = me.user;
-    } catch {
-      state.user = null;
+    } catch (err) {
+      if (!useStaticMode && window.GameRadarStaticApi && (!err.status || err.status === 404 || err.status === 405)) {
+        useStaticMode = true;
+        const me = await apiFetch("/api/auth/me");
+        state.user = me.user;
+      } else {
+        state.user = null;
+      }
     }
     checkPhase1LocalStoragePrompt();
     await loadAllWorkspaceData();
+    if (useStaticMode) {
+      showStatus("Running in browser mode (localStorage). Changes stay saved in this browser.");
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

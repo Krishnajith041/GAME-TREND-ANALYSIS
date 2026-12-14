@@ -12,6 +12,7 @@ A full-stack creator analytics tool for gaming YouTubers to discover high-opport
 ├── public/
 │   ├── index.html          # Single-page UI (auth, dashboard, games, trends, uploads, verdict, settings)
 │   ├── style.css           # Responsive light/dark theme styles
+│   ├── static-api.js       # Browser localStorage fallback for static GitHub Pages hosting
 │   └── script.js           # Vanilla JS fetch() client
 └── server/
     ├── index.js            # Express app, session cookies, rate limiting, /health, static hosting
@@ -90,3 +91,7 @@ A full-stack creator analytics tool for gaming YouTubers to discover high-opport
 - **Steam:** Live player counts use `ISteamUserStats/GetNumberOfCurrentPlayers` (no key needed). Store details use `appdetails` cached for 24h. Steam store search is unofficial and optional; manual App ID entry is always available. Backfill is not possible because Steam only exposes current player counts.
 - **Epic Games:** Manual entry (`featured` / `free` / `none`) is the primary workflow. Set `EPIC_AUTO=true` in `.env` to enable the optional, unofficial free-games promotions adapter.
 - **YouTube Data API v3:** All calls run server-side only, respect a 90% daily quota safety cutoff (`YOUTUBE_DAILY_QUOTA`), batch up to 50 video IDs per `videos.list` call, cache competition searches for 24h, and clean stale API records after `YOUTUBE_STALE_DAYS` (default 30 days).
+
+## GitHub Pages Mode
+- Pushing to `main` deploys `./public` via `.github/workflows/pages.yml` to `https://krishnajith041.github.io/GAME-TREND-ANALYSIS/`.
+- When hosted statically on GitHub Pages, `public/static-api.js` stores your games, videos, stats, and settings in browser `localStorage` (pre-seeded with demo data on first load). Run `npm start` locally for the full Node.js + SQLite backend, live Steam polling, and scheduled cron jobs.
