@@ -7,8 +7,21 @@ const Database = require("better-sqlite3");
 let dbInstance = null;
 
 function getDbPath() {
-  const configured = process.env.DATABASE_PATH || "./server/db/game-radar.sqlite";
-  return path.resolve(process.cwd(), configured);
+  const configured = String(process.env.DATABASE_PATH || "").trim();
+  if (configured) {
+    return path.resolve(process.cwd(), configured);
+  }
+
+  const railwayVolume = String(process.env.RAILWAY_VOLUME_MOUNT_PATH || "").trim();
+  if (railwayVolume) {
+    return path.join(railwayVolume, "game-radar.sqlite");
+  }
+
+  if (process.env.NODE_ENV === "production" && fs.existsSync("/data")) {
+    return "/data/game-radar.sqlite";
+  }
+
+  return path.resolve(process.cwd(), "./server/db/game-radar.sqlite");
 }
 
 function getDb() {

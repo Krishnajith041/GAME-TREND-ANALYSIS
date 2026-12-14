@@ -20,23 +20,31 @@ function persistEnvVar(key, value) {
   const safeVal = String(value ?? "").replace(/[\r\n]/g, "").trim();
   process.env[key] = safeVal;
 
-  let lines = [];
-  if (fs.existsSync(ENV_PATH)) {
-    lines = fs.readFileSync(ENV_PATH, "utf8").split(/\r?\n/);
+  if (process.env.NODE_ENV === "production" && !fs.existsSync(ENV_PATH)) {
+    return;
   }
-  const prefix = `${key}=`;
-  let updated = false;
-  const nextLines = lines.map((line) => {
-    if (line.startsWith(prefix)) {
-      updated = true;
-      return `${prefix}${safeVal}`;
+
+  try {
+    let lines = [];
+    if (fs.existsSync(ENV_PATH)) {
+      lines = fs.readFileSync(ENV_PATH, "utf8").split(/\r?\n/);
     }
-    return line;
-  });
-  if (!updated) {
-    nextLines.push(`${prefix}${safeVal}`);
+    const prefix = `${key}=`;
+    let updated = false;
+    const nextLines = lines.map((line) => {
+      if (line.startsWith(prefix)) {
+        updated = true;
+        return `${prefix}${safeVal}`;
+      }
+      return line;
+    });
+    if (!updated) {
+      nextLines.push(`${prefix}${safeVal}`);
+    }
+    fs.writeFileSync(ENV_PATH, nextLines.join("\n"), "utf8");
+  } catch (err) {
+    console.warn(`[Settings] Unable to persist ${key} to .env:`, err.message);
   }
-  fs.writeFileSync(ENV_PATH, nextLines.join("\n"), "utf8");
 }
 
 router.get(
