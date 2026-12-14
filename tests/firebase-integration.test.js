@@ -46,6 +46,20 @@ test("Config generator builds and writes valid env-config.js without committing 
   const missingRes = buildFirebaseConfig({}, path.join(tmpDir, ".env.nonexistent"));
   assert.equal(missingRes.firebaseConfig.apiKey, "");
 
+  const bundledRes = buildFirebaseConfig(
+    {
+      FIREBASE_ENV: [
+        "FIREBASE_API_KEY=bundle-key",
+        "FIREBASE_AUTH_DOMAIN=bundle.firebaseapp.com",
+        "FIREBASE_PROJECT_ID=bundle-proj",
+        "FIREBASE_APP_ID=1:1:web:bundle"
+      ].join("\n")
+    },
+    path.join(tmpDir, ".env.nonexistent")
+  );
+  assert.equal(bundledRes.firebaseConfig.apiKey, "bundle-key");
+  assert.equal(bundledRes.firebaseConfig.projectId, "bundle-proj");
+
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 

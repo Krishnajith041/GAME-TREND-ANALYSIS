@@ -133,7 +133,7 @@ The workflow [.github/workflows/pages.yml](.github/workflows/pages.yml) deploys 
 
 ### Add GitHub Repository Secrets
 
-In your GitHub repository: **Settings → Secrets and variables → Actions → New repository secret**, add:
+In your GitHub repository: **Settings → Secrets and variables → Actions → New repository secret**, either add **one combined secret** named `FIREBASE_ENV` containing all `FIREBASE_*` lines, **or** add them individually:
 
 - `FIREBASE_API_KEY`
 - `FIREBASE_AUTH_DOMAIN`

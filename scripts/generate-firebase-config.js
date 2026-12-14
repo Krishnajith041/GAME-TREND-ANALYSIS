@@ -13,10 +13,28 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const ENV_PATH = path.join(ROOT_DIR, ".env");
 const OUT_PATH = path.join(ROOT_DIR, "public", "firebase", "env-config.js");
 
-function parseDotEnv(filePath) {
-  if (!fs.existsSync(filePath)) return {};
+function parseDotEnvText(rawText) {
+  if (!rawText || typeof rawText !== "string") return {};
+  const trimmed = rawText.trim();
+  if (trimmed.startsWith("{")) {
+    try {
+      const json = JSON.parse(trimmed);
+      return {
+        FIREBASE_API_KEY: json.FIREBASE_API_KEY || json.apiKey || "",
+        FIREBASE_AUTH_DOMAIN: json.FIREBASE_AUTH_DOMAIN || json.authDomain || "",
+        FIREBASE_PROJECT_ID: json.FIREBASE_PROJECT_ID || json.projectId || "",
+        FIREBASE_STORAGE_BUCKET: json.FIREBASE_STORAGE_BUCKET || json.storageBucket || "",
+        FIREBASE_MESSAGING_SENDER_ID: json.FIREBASE_MESSAGING_SENDER_ID || json.messagingSenderId || "",
+        FIREBASE_APP_ID: json.FIREBASE_APP_ID || json.appId || "",
+        FIREBASE_MEASUREMENT_ID: json.FIREBASE_MEASUREMENT_ID || json.measurementId || "",
+        BACKEND_API_URL: json.BACKEND_API_URL || json.backendApiUrl || ""
+      };
+    } catch {
+      // Fall through to KEY=VALUE parsing
+    }
+  }
   const result = {};
-  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+  const lines = rawText.split(/\r?\n/);
   for (const rawLine of lines) {
     const line = rawLine.trim();
     if (!line || line.startsWith("#")) continue;
@@ -35,11 +53,19 @@ function parseDotEnv(filePath) {
   return result;
 }
 
+function parseDotEnv(filePath) {
+  if (!fs.existsSync(filePath)) return {};
+  return parseDotEnvText(fs.readFileSync(filePath, "utf8"));
+}
+
 function buildFirebaseConfig(envSource = process.env, dotEnvPath = ENV_PATH) {
   const dotEnv = parseDotEnv(dotEnvPath);
+  const bundledEnv = parseDotEnvText(envSource.FIREBASE_ENV || "");
   const readVar = (name) => {
     const fromEnv = envSource[name];
     if (typeof fromEnv === "string" && fromEnv.trim() !== "") return fromEnv.trim();
+    const fromBundle = bundledEnv[name];
+    if (typeof fromBundle === "string" && fromBundle.trim() !== "") return fromBundle.trim();
     const fromFile = dotEnv[name];
     return typeof fromFile === "string" ? fromFile.trim() : "";
   };

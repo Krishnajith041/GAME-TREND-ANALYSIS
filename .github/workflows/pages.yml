@@ -29,6 +29,7 @@ jobs:
           node-version: "22"
       - name: Generate Firebase Runtime Config
         env:
+          FIREBASE_ENV: ${{ secrets.FIREBASE_ENV || vars.FIREBASE_ENV }}
           FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY || vars.FIREBASE_API_KEY }}
           FIREBASE_AUTH_DOMAIN: ${{ secrets.FIREBASE_AUTH_DOMAIN || vars.FIREBASE_AUTH_DOMAIN }}
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID || vars.FIREBASE_PROJECT_ID }}
