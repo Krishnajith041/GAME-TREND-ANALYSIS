@@ -225,3 +225,59 @@ test("Server CORS configuration supports configured CORS_ORIGIN alongside localh
   assert.match(serverCode, /Access-Control-Allow-Origin/);
   assert.match(serverCode, /Access-Control-Allow-Credentials/);
 });
+
+test("Vercel and Render deployment configs and serverless Steam proxy handlers are valid", async () => {
+  const vercelCfg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "vercel.json"), "utf8"));
+  assert.ok(vercelCfg.functions && vercelCfg.functions["api/**/*.js"]);
+
+  const renderCfg = fs.readFileSync(path.join(ROOT_DIR, "render.yaml"), "utf8");
+  assert.match(renderCfg, /plan:\s*free/);
+  assert.match(renderCfg, /healthCheckPath:\s*\/health/);
+
+  const healthHandler = require(path.join(ROOT_DIR, "api", "health.js"));
+  const searchHandler = require(path.join(ROOT_DIR, "api", "steam", "search.js"));
+  const detailsHandler = require(path.join(ROOT_DIR, "api", "steam", "details", "[appId].js"));
+  const playersHandler = require(path.join(ROOT_DIR, "api", "steam", "players", "[appId].js"));
+
+  function makeMockRes() {
+    const headers = {};
+    let body = "";
+    return {
+      statusCode: 200,
+      headers,
+      setHeader(k, v) {
+        headers[k] = v;
+      },
+      end(chunk = "") {
+        body += chunk;
+      },
+      json() {
+        return JSON.parse(body || "{}");
+      }
+    };
+  }
+
+  // Test OPTIONS preflight for GitHub Pages origin
+  const preflightRes = makeMockRes();
+  healthHandler(
+    { method: "OPTIONS", headers: { origin: "https://krishnajith041.github.io" } },
+    preflightRes
+  );
+  assert.equal(preflightRes.statusCode, 204);
+  assert.equal(preflightRes.headers["Access-Control-Allow-Origin"], "https://krishnajith041.github.io");
+
+  // Test short query returns empty results cleanly
+  const searchRes = makeMockRes();
+  await searchHandler({ method: "GET", url: "/api/steam/search?q=a", headers: {} }, searchRes);
+  assert.equal(searchRes.statusCode, 200);
+  assert.deepEqual(searchRes.json(), { results: [] });
+
+  // Test invalid App ID validation returns 400
+  const badDetailsRes = makeMockRes();
+  await detailsHandler({ method: "GET", url: "/api/steam/details/notanid", headers: {} }, badDetailsRes);
+  assert.equal(badDetailsRes.statusCode, 400);
+
+  const badPlayersRes = makeMockRes();
+  await playersHandler({ method: "GET", url: "/api/steam/players/abc", headers: {} }, badPlayersRes);
+  assert.equal(badPlayersRes.statusCode, 400);
+});

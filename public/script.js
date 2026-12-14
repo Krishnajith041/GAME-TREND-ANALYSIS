@@ -12,13 +12,18 @@
   const THEME_STORAGE_KEY = "gameRadar_theme";
   const MIGRATED_FLAG_KEY = "gameRadar_migrated_v2";
   const IS_GITHUB_PAGES = window.location.hostname.endsWith(".github.io");
+  const CONFIGURED_BACKEND_URL =
+    typeof window.__GAME_RADAR_ENV__?.backendApiUrl === "string"
+      ? window.__GAME_RADAR_ENV__.backendApiUrl.trim().replace(/\/+$/, "")
+      : "";
   const API_BASE =
-    window.location.protocol === "file:" ||
+    CONFIGURED_BACKEND_URL ||
+    (window.location.protocol === "file:" ||
     ((window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") &&
       window.location.port &&
       window.location.port !== "3000")
       ? "http://localhost:3000"
-      : "";
+      : "");
   let useStaticMode = IS_GITHUB_PAGES && Boolean(window.GameRadarStaticApi);
   let useFirebaseMode = false;
 

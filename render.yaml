@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: game-radar-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run migrate
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: CORS_ORIGIN
+        value: https://krishnajith041.github.io
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ENABLE_CRON_JOBS
+        value: "true"
+      - key: YOUTUBE_API_KEY
+        sync: false

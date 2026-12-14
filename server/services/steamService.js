@@ -2,8 +2,13 @@
 
 const { getDb } = require("../db/database");
 const { getCached, getStaleCached, setCached } = require("./cacheService");
-const { fetchJsonWithRetry, sleep } = require("../utils/httpClient");
+const { sleep } = require("../utils/httpClient");
 const { todayDateStr } = require("../utils/validators");
+const {
+  fetchSteamPlayersLive,
+  fetchSteamDetailsLive,
+  fetchSteamSearchLive
+} = require("./steamClient");
 
 const ONE_DAY_SEC = 24 * 60 * 60;
 const SHORT_PLAYER_TTL_SEC = 300; // 5 minutes for interactive live player checks
@@ -23,16 +28,11 @@ async function getCurrentPlayers(steamAppId) {
     return { ...cached.data, fetchedAt: cached.fetchedAt, fromCache: true };
   }
 
-  const url = `https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=${encodeURIComponent(appId)}`;
   try {
-    const json = await fetchJsonWithRetry(url, { retries: 2, baseDelayMs: 600 });
-    const count = json?.response?.player_count;
-    if (json?.response?.result !== 1 || typeof count !== "number") {
-      throw new Error(`Steam player count unavailable for App ID ${appId}.`);
-    }
-    const payload = { appId, players: count };
+    const live = await fetchSteamPlayersLive(appId);
+    const payload = { appId: live.appId, players: live.players };
     setCached(cacheKey, payload, SHORT_PLAYER_TTL_SEC);
-    return { ...payload, fetchedAt: new Date().toISOString(), fromCache: false };
+    return live;
   } catch (err) {
     const stale = getStaleCached(cacheKey);
     if (stale) {
@@ -57,28 +57,11 @@ async function getGameDetails(steamAppId) {
     return { ...cached.data, fetchedAt: cached.fetchedAt, fromCache: true };
   }
 
-  const url = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(appId)}&l=english`;
   try {
-    const json = await fetchJsonWithRetry(url, { retries: 2, baseDelayMs: 800 });
-    const entry = json?.[appId];
-    if (!entry || !entry.success || !entry.data) {
-      throw new Error(`Steam store details not found for App ID ${appId}.`);
-    }
-
-    const d = entry.data;
-    const details = {
-      appId,
-      name: d.name || "",
-      releaseDate: d.release_date?.date || "Unknown",
-      comingSoon: Boolean(d.release_date?.coming_soon),
-      genres: Array.isArray(d.genres) ? d.genres.map((g) => g.description) : [],
-      price: d.is_free
-        ? "Free"
-        : d.price_overview?.final_formatted || "Not listed"
-    };
-
+    const live = await fetchSteamDetailsLive(appId);
+    const { fetchedAt, fromCache, ...details } = live;
     setCached(cacheKey, details, ONE_DAY_SEC);
-    return { ...details, fetchedAt: new Date().toISOString(), fromCache: false };
+    return live;
   } catch (err) {
     const stale = getStaleCached(cacheKey);
     if (stale) {
@@ -101,15 +84,7 @@ async function searchSteamGames(query) {
   const cached = getCached(cacheKey);
   if (cached) return cached.data;
 
-  const url = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(term)}&l=english&cc=US`;
-  const json = await fetchJsonWithRetry(url, { retries: 1, baseDelayMs: 500 });
-  const items = Array.isArray(json?.items) ? json.items : [];
-  const mapped = items.slice(0, 8).map((item) => ({
-    appId: String(item.id),
-    name: item.name,
-    price: item.price ? `${(item.price.final / 100).toFixed(2)} ${item.price.currency || ""}`.trim() : "Free / Unknown"
-  }));
-
+  const mapped = await fetchSteamSearchLive(term);
   setCached(cacheKey, mapped, 3600);
   return mapped;
 }

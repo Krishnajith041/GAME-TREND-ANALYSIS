@@ -151,12 +151,14 @@ In your GitHub repository: **Settings → Secrets and variables → Actions → 
 GitHub Pages serves static files only and **cannot** run Node.js or SQLite. Because Steam's `store.steampowered.com` and `api.steampowered.com` endpoints do not allow browser CORS requests, live Steam Search / Details / Player Snapshots require the Node.js backend:
 
 - **Option A — Run Node locally (`npm start`):** Zero cost, persistent local SQLite, `node-cron` jobs, and full Steam/YouTube support when visiting `http://localhost:3000`.
-- **Option B — Free-tier Node host (e.g., Render Free Web Service):**
-  - Set `CORS_ORIGIN=https://krishnajith041.github.io` on the backend host.
-  - Set `BACKEND_API_URL=https://<your-backend-host>` in GitHub Actions Secrets so GitHub Pages calls your backend for `/api/steam/*`.
+- **Option B — Free-tier Node host (Render Blueprint included in `render.yaml`):**
+  - Connect this GitHub repo in [Render](https://render.com/) using `render.yaml` (`plan: free`, Node `22.14.0`, `CORS_ORIGIN=https://krishnajith041.github.io`).
+  - Copy the deployed `https://<your-service>.onrender.com` URL into GitHub Actions Secret `BACKEND_API_URL` and re-run the GitHub Pages workflow.
   - **Limitations:** Free tiers typically sleep after ~15 minutes of inactivity (30–50s cold start) and use ephemeral disks (SQLite cache resets on restarts/deploys, though user data itself is persisted safely in Cloud Firestore).
-- **Option C — Stateless Serverless Proxy (e.g., Vercel Hobby):**
-  - Free HTTPS proxy for `/api/steam/*` without sleep delays, but does not support `node-cron` background jobs or persistent SQLite.
+- **Option C — Stateless Serverless Proxy (Vercel config included in `vercel.json` + `api/steam/`):**
+  - Import this repo into [Vercel](https://vercel.com/) to deploy `api/steam/search.js`, `api/steam/details/[appId].js`, `api/steam/players/[appId].js`, and `api/health.js` as Node 22 serverless endpoints with `CORS_ORIGIN` headers.
+  - Set `BACKEND_API_URL=https://<your-project>.vercel.app` in GitHub Actions Secrets so GitHub Pages uses Vercel for Steam lookup/snapshots without Render sleep delays.
+  - **Limitations:** Stateless proxy only (does not run `node-cron` background jobs or persistent SQLite).
 - *(Firebase Cloud Functions is intentionally **not** used because it requires the paid Blaze plan.)*
 
 ---
@@ -184,6 +186,10 @@ GitHub Pages serves static files only and **cannot** run Node.js or SQLite. Beca
 - `firestore.rules` — Production-conscious Firestore security rules with user isolation and field validation.
 - `firebase.json` — Firestore rules deployment configuration (no Firebase Hosting).
 - `tests/firebase-integration.test.js` — Automated Node tests for config build, analytics preservation, CSV round-trip, DOM ID integrity, GitHub Pages paths, and security rules.
+- `server/services/steamClient.js` — Shared stateless Steam API fetch and CORS proxy helper.
+- `api/steam/search.js`, `api/steam/details/[appId].js`, `api/steam/players/[appId].js`, `api/health.js` — Vercel serverless Steam CORS proxy endpoints.
+- `vercel.json` — Vercel serverless runtime configuration.
+- `render.yaml` — Render free-tier Express + SQLite deployment blueprint.
 - `FIREBASE_SETUP.md` — Setup, deployment, security, and troubleshooting documentation.
 
 ### Modified Files

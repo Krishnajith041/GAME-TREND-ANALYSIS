@@ -3,6 +3,9 @@
   "version": "2.0.0",
   "description": "Game Radar - YouTube gaming creator trend tracker and upload performance analyzer",
   "main": "server/index.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
