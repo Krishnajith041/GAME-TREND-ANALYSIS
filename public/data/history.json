@@ -1,0 +1,1666 @@
+{
+  "steam": {
+    "440": {
+      "name": "Team Fortress 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "100,000,000 .. 200,000,000",
+          "owners_low": 100000000,
+          "owners_high": 200000000
+        }
+      ]
+    },
+    "550": {
+      "name": "Left 4 Dead 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "570": {
+      "name": "Dota 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "200,000,000 .. 500,000,000",
+          "owners_low": 200000000,
+          "owners_high": 500000000
+        }
+      ]
+    },
+    "620": {
+      "name": "Portal 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "730": {
+      "name": "Counter-Strike: Global Offensive",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "200,000,000 .. 500,000,000",
+          "owners_low": 200000000,
+          "owners_high": 500000000
+        }
+      ]
+    },
+    "4000": {
+      "name": "Garry's Mod",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "8870": {
+      "name": "BioShock Infinite",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "8930": {
+      "name": "Sid Meier's Civilization V",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "49520": {
+      "name": "Borderlands 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "72850": {
+      "name": "The Elder Scrolls V: Skyrim",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "105600": {
+      "name": "Terraria",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "107410": {
+      "name": "Arma 3",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "108600": {
+      "name": "Project Zomboid",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "203160": {
+      "name": "Tomb Raider Game of the Year",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "204360": {
+      "name": "Castle Crashers",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "211500": {
+      "name": "RaceRoom Racing Experience",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "218230": {
+      "name": "PlanetSide 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "218620": {
+      "name": "PAYDAY 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "219990": {
+      "name": "Grim Dawn",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "221100": {
+      "name": "DayZ",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "224260": {
+      "name": "No More Room in Hell",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "227300": {
+      "name": "Euro Truck Simulator 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "230410": {
+      "name": "Warframe",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "50,000,000 .. 100,000,000",
+          "owners_low": 50000000,
+          "owners_high": 100000000
+        }
+      ]
+    },
+    "236390": {
+      "name": "War Thunder",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "50,000,000 .. 100,000,000",
+          "owners_low": 50000000,
+          "owners_high": 100000000
+        }
+      ]
+    },
+    "238960": {
+      "name": "Path of Exile",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "239140": {
+      "name": "Dying Light",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "242760": {
+      "name": "The Forest",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "250900": {
+      "name": "The Binding of Isaac: Rebirth",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "251570": {
+      "name": "7 Days to Die",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "252490": {
+      "name": "Rust",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "50,000,000 .. 100,000,000",
+          "owners_low": 50000000,
+          "owners_high": 100000000
+        }
+      ]
+    },
+    "255710": {
+      "name": "Cities: Skylines",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "261550": {
+      "name": "Mount & Blade II: Bannerlord",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "264710": {
+      "name": "Subnautica",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "275850": {
+      "name": "No Man's Sky",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "284160": {
+      "name": "BeamNG.drive",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "289070": {
+      "name": "Sid Meier’s Civilization VI",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "291550": {
+      "name": "Brawlhalla",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "292030": {
+      "name": "The Witcher 3: Wild Hunt — Remastered",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "304050": {
+      "name": "Trove",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "304930": {
+      "name": "Unturned",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "50,000,000 .. 100,000,000",
+          "owners_low": 50000000,
+          "owners_high": 100000000
+        }
+      ]
+    },
+    "306130": {
+      "name": "The Elder Scrolls Online",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "322170": {
+      "name": "Geometry Dash",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "322330": {
+      "name": "Don't Starve Together",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "346110": {
+      "name": "ARK: Survival Evolved",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "359550": {
+      "name": "Tom Clancy's Rainbow Six Siege",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "367520": {
+      "name": "Hollow Knight",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "377160": {
+      "name": "Fallout 4",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "381210": {
+      "name": "Dead by Daylight",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "386360": {
+      "name": "SMITE",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "413150": {
+      "name": "Stardew Valley",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "431960": {
+      "name": "Wallpaper Engine",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "433850": {
+      "name": "Z1 Battle Royale",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "438100": {
+      "name": "VRChat",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "444090": {
+      "name": "Paladins",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "444200": {
+      "name": "World of Tanks Blitz",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "477160": {
+      "name": "Human Fall Flat",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "489520": {
+      "name": "Minion Masters",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "526870": {
+      "name": "Satisfactory",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "532210": {
+      "name": "Life is Strange 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "548430": {
+      "name": "Deep Rock Galactic",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "550650": {
+      "name": "Black Squad",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "552990": {
+      "name": "World of Warships",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "553850": {
+      "name": "HELLDIVERS 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "578080": {
+      "name": "PUBG: BATTLEGROUNDS",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "100,000,000 .. 200,000,000",
+          "owners_low": 100000000,
+          "owners_high": 200000000
+        }
+      ]
+    },
+    "582010": {
+      "name": "Monster Hunter: World",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "594650": {
+      "name": "Hunt: Showdown 1896",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "632360": {
+      "name": "Risk of Rain 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "648800": {
+      "name": "Raft",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "700330": {
+      "name": "SCP: Secret Laboratory",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "739630": {
+      "name": "Phasmophobia",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "766570": {
+      "name": "Russian Fishing 4",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "767560": {
+      "name": "War Robots",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "814380": {
+      "name": "Sekiro: Shadows Die Twice - GOTY Edition",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "892970": {
+      "name": "Valheim",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "899770": {
+      "name": "Last Epoch",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "945360": {
+      "name": "Among Us",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "976730": {
+      "name": "Halo: The Master Chief Collection",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "990080": {
+      "name": "Hogwarts Legacy",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "1030300": {
+      "name": "Hollow Knight: Silksong",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "1046930": {
+      "name": "Dota Underlords",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "1085660": {
+      "name": "Destiny 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "1086940": {
+      "name": "Baldur's Gate 3",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "1091500": {
+      "name": "Cyberpunk 2077",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "1172470": {
+      "name": "Apex Legends",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "100,000,000 .. 200,000,000",
+          "owners_low": 100000000,
+          "owners_high": 200000000
+        }
+      ]
+    },
+    "1174180": {
+      "name": "Red Dead Redemption 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "1203220": {
+      "name": "NARAKA: BLADEPOINT",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "1222670": {
+      "name": "The Sims 4",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "1238810": {
+      "name": "Battlefield V",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "1240440": {
+      "name": "Halo Infinite",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "1245620": {
+      "name": "ELDEN RING",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "1326470": {
+      "name": "Sons Of The Forest",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "1407200": {
+      "name": "World of Tanks",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "1426210": {
+      "name": "It Takes Two",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "1449850": {
+      "name": "Yu-Gi-Oh! Master Duel",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "1491000": {
+      "name": "War Robots: Frontiers",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "20,000,000 .. 50,000,000",
+          "owners_low": 20000000,
+          "owners_high": 50000000
+        }
+      ]
+    },
+    "1551360": {
+      "name": "Forza Horizon 5",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    },
+    "1599340": {
+      "name": "Lost Ark",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "50,000,000 .. 100,000,000",
+          "owners_low": 50000000,
+          "owners_high": 100000000
+        }
+      ]
+    },
+    "1623730": {
+      "name": "Palworld",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "50,000,000 .. 100,000,000",
+          "owners_low": 50000000,
+          "owners_high": 100000000
+        }
+      ]
+    },
+    "1665460": {
+      "name": "eFootball",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "10,000,000 .. 20,000,000",
+          "owners_low": 10000000,
+          "owners_high": 20000000
+        }
+      ]
+    },
+    "1721470": {
+      "name": "Poppy Playtime",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "owners": "5,000,000 .. 10,000,000",
+          "owners_low": 5000000,
+          "owners_high": 10000000
+        }
+      ]
+    }
+  },
+  "youtube": {
+    "440": {
+      "name": "Team Fortress 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 2798148,
+          "likes_7d": 24716,
+          "comments_7d": 646,
+          "videos_by_publish_day": {
+            "2026-12-16": 8,
+            "2026-12-15": 42
+          }
+        }
+      ]
+    },
+    "550": {
+      "name": "Left 4 Dead 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 26779,
+          "likes_7d": 722,
+          "comments_7d": 193,
+          "videos_by_publish_day": {
+            "2026-12-16": 11,
+            "2026-12-15": 39
+          }
+        }
+      ]
+    },
+    "570": {
+      "name": "Dota 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 570009,
+          "likes_7d": 4686,
+          "comments_7d": 375,
+          "videos_by_publish_day": {
+            "2026-12-16": 21,
+            "2026-12-15": 29
+          }
+        }
+      ]
+    },
+    "620": {
+      "name": "Portal 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 54641,
+          "likes_7d": 1333,
+          "comments_7d": 73,
+          "videos_by_publish_day": {
+            "2026-12-16": 16,
+            "2026-12-15": 34
+          }
+        }
+      ]
+    },
+    "730": {
+      "name": "Counter-Strike: Global Offensive",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 1747538,
+          "likes_7d": 21821,
+          "comments_7d": 508,
+          "videos_by_publish_day": {
+            "2026-12-16": 6,
+            "2026-12-15": 33,
+            "2026-12-14": 11
+          }
+        }
+      ]
+    },
+    "4000": {
+      "name": "Garry's Mod",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 1883708,
+          "likes_7d": 10976,
+          "comments_7d": 128,
+          "videos_by_publish_day": {
+            "2026-12-16": 30,
+            "2026-12-14": 1,
+            "2026-12-12": 2,
+            "2026-12-11": 1,
+            "2026-12-15": 16
+          }
+        }
+      ]
+    },
+    "8870": {
+      "name": "BioShock Infinite",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 36207,
+          "likes_7d": 1487,
+          "comments_7d": 151,
+          "videos_by_publish_day": {
+            "2026-12-16": 8,
+            "2026-12-15": 39,
+            "2026-12-14": 3
+          }
+        }
+      ]
+    },
+    "8930": {
+      "name": "Sid Meier's Civilization V",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 10,
+          "capped": false,
+          "views_7d": 12606,
+          "likes_7d": 154,
+          "comments_7d": 3,
+          "videos_by_publish_day": {
+            "2026-12-14": 1,
+            "2026-12-12": 1,
+            "2026-12-11": 1,
+            "2026-12-10": 3,
+            "2026-12-09": 4
+          }
+        }
+      ]
+    },
+    "49520": {
+      "name": "Borderlands 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 35136,
+          "likes_7d": 513,
+          "comments_7d": 111,
+          "videos_by_publish_day": {
+            "2026-12-16": 15,
+            "2026-12-15": 30,
+            "2026-12-14": 3,
+            "2026-12-13": 1,
+            "2026-12-12": 1
+          }
+        }
+      ]
+    },
+    "72850": {
+      "name": "The Elder Scrolls V: Skyrim",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 414330,
+          "likes_7d": 11544,
+          "comments_7d": 1132,
+          "videos_by_publish_day": {
+            "2026-12-16": 14,
+            "2026-12-15": 36
+          }
+        }
+      ]
+    },
+    "105600": {
+      "name": "Terraria",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 144080,
+          "likes_7d": 4045,
+          "comments_7d": 282,
+          "videos_by_publish_day": {
+            "2026-12-16": 27,
+            "2026-12-15": 23
+          }
+        }
+      ]
+    },
+    "107410": {
+      "name": "Arma 3",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 306133,
+          "likes_7d": 1623,
+          "comments_7d": 61,
+          "videos_by_publish_day": {
+            "2026-12-16": 12,
+            "2026-12-15": 34,
+            "2026-12-14": 3,
+            "2026-12-12": 1
+          }
+        }
+      ]
+    },
+    "108600": {
+      "name": "Project Zomboid",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 196249,
+          "likes_7d": 7067,
+          "comments_7d": 558,
+          "videos_by_publish_day": {
+            "2026-12-16": 12,
+            "2026-12-15": 38
+          }
+        }
+      ]
+    },
+    "203160": {
+      "name": "Tomb Raider Game of the Year",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 698336,
+          "likes_7d": 17730,
+          "comments_7d": 1092,
+          "videos_by_publish_day": {
+            "2026-12-16": 5,
+            "2026-12-15": 12,
+            "2026-12-14": 16,
+            "2026-12-11": 3,
+            "2026-12-13": 11,
+            "2026-12-12": 3
+          }
+        }
+      ]
+    },
+    "204360": {
+      "name": "Castle Crashers",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 12023,
+          "likes_7d": 224,
+          "comments_7d": 58,
+          "videos_by_publish_day": {
+            "2026-12-16": 1,
+            "2026-12-15": 6,
+            "2026-12-14": 10,
+            "2026-12-13": 8,
+            "2026-12-12": 12,
+            "2026-12-11": 11,
+            "2026-12-10": 2
+          }
+        }
+      ]
+    },
+    "211500": {
+      "name": "RaceRoom Racing Experience",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 28313,
+          "likes_7d": 573,
+          "comments_7d": 77,
+          "videos_by_publish_day": {
+            "2026-12-16": 3,
+            "2026-12-15": 10,
+            "2026-12-14": 7,
+            "2026-12-13": 10,
+            "2026-12-12": 13,
+            "2026-12-11": 7
+          }
+        }
+      ]
+    },
+    "218230": {
+      "name": "PlanetSide 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 35069,
+          "likes_7d": 1231,
+          "comments_7d": 56,
+          "videos_by_publish_day": {
+            "2026-12-16": 1,
+            "2026-12-15": 4,
+            "2026-12-14": 6,
+            "2026-12-13": 19,
+            "2026-12-12": 16,
+            "2026-12-11": 4
+          }
+        }
+      ]
+    },
+    "218620": {
+      "name": "PAYDAY 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 123825,
+          "likes_7d": 2645,
+          "comments_7d": 485,
+          "videos_by_publish_day": {
+            "2026-12-16": 4,
+            "2026-12-15": 18,
+            "2026-12-14": 24,
+            "2026-12-11": 1,
+            "2026-12-10": 2,
+            "2026-12-13": 1
+          }
+        }
+      ]
+    },
+    "219990": {
+      "name": "Grim Dawn",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 4883,
+          "likes_7d": 114,
+          "comments_7d": 34,
+          "videos_by_publish_day": {
+            "2026-12-16": 4,
+            "2026-12-15": 14,
+            "2026-12-14": 14,
+            "2026-12-13": 18
+          }
+        }
+      ]
+    },
+    "221100": {
+      "name": "DayZ",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 211622,
+          "likes_7d": 3616,
+          "comments_7d": 181,
+          "videos_by_publish_day": {
+            "2026-12-16": 31,
+            "2026-12-12": 1,
+            "2026-12-10": 3,
+            "2026-12-15": 15
+          }
+        }
+      ]
+    },
+    "224260": {
+      "name": "No More Room in Hell",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 5189,
+          "likes_7d": 100,
+          "comments_7d": 24,
+          "videos_by_publish_day": {
+            "2026-12-16": 6,
+            "2026-12-15": 30,
+            "2026-12-14": 14
+          }
+        }
+      ]
+    },
+    "227300": {
+      "name": "Euro Truck Simulator 2",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 428960,
+          "likes_7d": 1177,
+          "comments_7d": 38,
+          "videos_by_publish_day": {
+            "2026-12-16": 43,
+            "2026-12-15": 7
+          }
+        }
+      ]
+    },
+    "230410": {
+      "name": "Warframe",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 407514,
+          "likes_7d": 12524,
+          "comments_7d": 1274,
+          "videos_by_publish_day": {
+            "2026-12-16": 32,
+            "2026-12-15": 14,
+            "2026-12-14": 2,
+            "2026-12-13": 2
+          }
+        }
+      ]
+    },
+    "236390": {
+      "name": "War Thunder",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 785023,
+          "likes_7d": 23263,
+          "comments_7d": 1840,
+          "videos_by_publish_day": {
+            "2026-12-16": 20,
+            "2026-12-15": 30
+          }
+        }
+      ]
+    },
+    "238960": {
+      "name": "Path of Exile",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 894659,
+          "likes_7d": 17407,
+          "comments_7d": 2239,
+          "videos_by_publish_day": {
+            "2026-12-16": 41,
+            "2026-12-15": 9
+          }
+        }
+      ]
+    },
+    "239140": {
+      "name": "Dying Light",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 21460,
+          "likes_7d": 367,
+          "comments_7d": 23,
+          "videos_by_publish_day": {
+            "2026-12-16": 31,
+            "2026-12-15": 19
+          }
+        }
+      ]
+    },
+    "242760": {
+      "name": "The Forest",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 794991,
+          "likes_7d": 12301,
+          "comments_7d": 767,
+          "videos_by_publish_day": {
+            "2026-12-16": 20,
+            "2026-12-15": 30
+          }
+        }
+      ]
+    },
+    "250900": {
+      "name": "The Binding of Isaac: Rebirth",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 458215,
+          "likes_7d": 15548,
+          "comments_7d": 599,
+          "videos_by_publish_day": {
+            "2026-12-16": 10,
+            "2026-12-15": 40
+          }
+        }
+      ]
+    },
+    "251570": {
+      "name": "7 Days to Die",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 20352,
+          "likes_7d": 444,
+          "comments_7d": 114,
+          "videos_by_publish_day": {
+            "2026-12-16": 18,
+            "2026-12-15": 32
+          }
+        }
+      ]
+    },
+    "252490": {
+      "name": "Rust",
+      "snapshots": [
+        {
+          "date": "2026-12-16",
+          "videos_7d": 50,
+          "capped": true,
+          "views_7d": 541524,
+          "likes_7d": 8973,
+          "comments_7d": 887,
+          "videos_by_publish_day": {
+            "2026-12-16": 36,
+            "2026-12-15": 10,
+            "2026-12-14": 1,
+            "2026-12-12": 3
+          }
+        }
+      ]
+    }
+  },
+  "meta": {
+    "updated": "2026-12-16T13:31:13.533Z",
+    "days_collected": 1,
+    "min_days_for_trends": 3,
+    "trend_ready": false,
+    "note": "Owners are SteamSpy estimated ranges, not download counts. YouTube views are current totals at snapshot time."
+  }
+}
